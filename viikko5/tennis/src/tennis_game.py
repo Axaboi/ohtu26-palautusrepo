@@ -1,3 +1,11 @@
+from enum import Enum
+
+class Tennis(Enum):
+    PLAYER_1 = "P1"
+    PLAYER_2 = "P2"
+    PLAYER_1_SCORE = 0
+    PLAYER_2_SCORE = 0
+
 class TennisGame:
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
