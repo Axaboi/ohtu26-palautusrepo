@@ -53,28 +53,37 @@ class Kayttoliittyma:
             command=lambda: self._suorita_komento(Komento.NOLLAUS)
         )
 
-        #self._kumoa_painike = ttk.Button(
-           # master=self._root,
-            #text="Kumoa",
-            #state=constants.DISABLED,
-            #command=lambda: self._suorita_komento(Komento.KUMOA)
-        #)
+        self._kumoa_painike = ttk.Button(
+            master=self._root,
+            text="Kumoa",
+            state=constants.DISABLED,
+            command=lambda: self._suorita_komento(Komento.KUMOA)
+        )
 
         tulos_teksti.grid(columnspan=4)
         self._syote_kentta.grid(columnspan=4, sticky=(constants.E, constants.W))
         summa_painike.grid(row=2, column=0)
         erotus_painike.grid(row=2, column=1)
         self._nollaus_painike.grid(row=2, column=2)
-        #self._kumoa_painike.grid(row=2, column=3)
+        self._kumoa_painike.grid(row=2, column=3)
 
     def _lue_syote(self):
         return self._syote_kentta.get()
     
     def _suorita_komento(self, komento):
-        komento_olio = self._komennot[komento]
-        komento_olio.suorita()
+        if komento == Komento.KUMOA:
+            if self._viimeisin_komento is None:
+                return
 
-        #self._kumoa_painike["state"] = constants.NORMAL
+            self._viimeisin_komento.kumoa()
+            self._viimeisin_komento = None
+            self._kumoa_painike["state"] = constants.DISABLED
+
+        else:
+            komento_olio = self._komennot[komento]
+            komento_olio.suorita()
+            self._viimeisin_komento = komento_olio
+            self._kumoa_painike["state"] = constants.NORMAL
 
         if self._sovelluslogiikka.arvo() == 0:
             self._nollaus_painike["state"] = constants.DISABLED
